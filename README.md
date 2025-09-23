@@ -29,23 +29,23 @@ The file's timestamp shall be set to the date of the release, with the time comp
 
 The version-to-time mapping is as follows, using a 24-hour clock format:
 
-| SemVer Component | Timestamp Component | Format | Constraints |
-| :--------------- | :------------------ | :----- | :---------- |
-| **MAJOR** | Hour | `HH` | 0-23 |
-| **MINOR** | Minute | `MM` | 0-59 |
-| **PATCH** | Second | `SS` | 0-59 |
-| **Pre-release** | Millisecond | `sss` | See Section 3.3 |
+| SemVer Component | Timestamp Component | Format | Constraints     |
+| :--------------- | :------------------ | :----- | :-------------- |
+| **MAJOR**        | Hour                | `HH`   | 0-23            |
+| **MINOR**        | Minute              | `MM`   | 0-59            |
+| **PATCH**        | Second              | `SS`   | 0-59            |
+| **Pre-release**  | Millisecond         | `sss`  | See Section 3.3 |
 
 ### 3.3. Pre-Release Identifier Mapping
 
 Pre-release tags (e.g., `-alpha.1`, `-rc.2`) are encoded into the millisecond component of the timestamp to preserve SemVer precedence rules. A numeric base is assigned to each common tag, and the tag's version is added to this base.
 
-| Pre-Release Tag | Base Value | Millisecond Range | Example (`TAG.N`) | Encoded `sss` |
-| :-------------- | :--------- | :---------------- | :---------------- | :------------ |
-| `alpha` | 100 | 100-199 | `alpha.1` -> `100 + 1` | `101` |
-| `beta` | 200 | 200-299 | `beta.3` -> `200 + 3` | `203` |
-| `rc` | 300 | 300-399 | `rc.12` -> `300 + 12` | `312` |
-| _final release_ | 999 | 999 | (no tag) | `999` |
+| Pre-Release Tag | Base Value | Millisecond Range | Example (`TAG.N`)      | Encoded `sss` |
+| :-------------- | :--------- | :---------------- | :--------------------- | :------------ |
+| `alpha`         | 100        | 100-199           | `alpha.1` -> `100 + 1` | `101`         |
+| `beta`          | 200        | 200-299           | `beta.3` -> `200 + 3`  | `203`         |
+| `rc`            | 300        | 300-399           | `rc.12` -> `300 + 12`  | `312`         |
+| _final release_ | 999        | 999               | (no tag)               | `999`         |
 
 - **Precedence:** This scheme ensures that `v1.2.3-alpha.1` (`.101`) correctly sorts before `v1.2.3-beta.1` (`.201`), which in turn sorts before the final `v1.2.3` (`.999`) within the same second.
 - **Unknown/Unassigned Tags:** Implementations MAY define additional tags in unused ranges (e.g., `dev` in 400s). Pre-release tags not recognized by this specification MUST be encoded using base `900` with `sss = 900 + N`, where `N` is in `[0, 99]`.
@@ -121,11 +121,11 @@ Given a UTC timestamp `YYYY-MM-DDTHH:MM:SS.sssZ` applied via SemTS:
 
 1. Extract components: `HH` → `MAJOR`, `MM` → `MINOR`, `SS` → `PATCH`.
 2. Determine pre-release from `sss`:
-   - `999` → final release (no pre-release tag).
-   - `100-199` → `alpha.N` where `N = sss - 100`.
-   - `200-299` → `beta.N` where `N = sss - 200`.
-   - `300-399` → `rc.N` where `N = sss - 300`.
-   - `900-999` → unknown pre-release tag with `N = sss - 900` (tag name implementation-defined).
+    - `999` → final release (no pre-release tag).
+    - `100-199` → `alpha.N` where `N = sss - 100`.
+    - `200-299` → `beta.N` where `N = sss - 200`.
+    - `300-399` → `rc.N` where `N = sss - 300`.
+    - `900-999` → unknown pre-release tag with `N = sss - 900` (tag name implementation-defined).
 3. Release date is the UTC date component `YYYY-MM-DD`.
 
 Notes:
@@ -137,11 +137,11 @@ Notes:
 
 The following examples illustrate the mapping from SemVer to UTC timestamp time components (time-of-day only shown):
 
-| Version | HH:MM:SS.sss |
-| :------------------ | :----------- |
-| `1.2.3-alpha.0` | `01:02:03.100` |
-| `1.2.3-alpha.1` | `01:02:03.101` |
-| `1.2.3-beta.5` | `01:02:03.205` |
-| `1.2.3-rc.12` | `01:02:03.312` |
-| `1.2.3` | `01:02:03.999` |
+| Version                 | HH:MM:SS.sss   |
+| :---------------------- | :------------- |
+| `1.2.3-alpha.0`         | `01:02:03.100` |
+| `1.2.3-alpha.1`         | `01:02:03.101` |
+| `1.2.3-beta.5`          | `01:02:03.205` |
+| `1.2.3-rc.12`           | `01:02:03.312` |
+| `1.2.3`                 | `01:02:03.999` |
 | `1.2.3-dev.7` (unknown) | `01:02:03.907` |
