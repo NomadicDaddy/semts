@@ -1,5 +1,8 @@
 # Semantic Timestamp Specification (SemTS) v1.0.0
 
+[![Release](https://img.shields.io/github/v/release/NomadicDaddy/semts?display_name=tag)](https://github.com/NomadicDaddy/semts/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+
 ## 1. Abstract
 
 The Semantic Timestamp Specification (SemTS) defines a convention for encoding a software's Semantic Version (SemVer) number into the "last modified" timestamp of its release artifacts. The primary goal is to create deterministic, reproducible builds while embedding version metadata directly into the file system in a universally accessible way. This method also provides a powerful, at-a-glance mechanism for verifying file integrity post-deployment.
