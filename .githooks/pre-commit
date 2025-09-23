@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+set -e
+
+printf "\n[pre-commit] Checking formatting (Prettier)...\n"
+npm run format:check
+
+printf "\n[pre-commit] OK ✅\n"
