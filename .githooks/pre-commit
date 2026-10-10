@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
+# leak-guard: local chain, kept by hand
 
 set -e
+
+# The fleet leak guard runs first. The Prettier check below is semts's own.
+echo "pre-commit: leak-guard"
+bash .githooks/leak-guard.sh
 
 printf "\n[pre-commit] Checking formatting (Prettier)...\n"
 npm run format:check
