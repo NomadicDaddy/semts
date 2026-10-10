@@ -8,6 +8,6 @@ echo "pre-commit: leak-guard"
 bash .githooks/leak-guard.sh
 
 printf "\n[pre-commit] Checking formatting (Prettier)...\n"
-npm run format:check
+bun run format:check
 
 printf "\n[pre-commit] OK ✅\n"

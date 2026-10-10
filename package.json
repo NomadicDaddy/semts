@@ -2,13 +2,16 @@
 	"name": "semts",
 	"version": "1.0.0",
 	"private": true,
+	"engines": {
+		"node": ">=24.0.0 <25.0.0"
+	},
 	"author": "Phillip Beazley",
 	"bugs": {
 		"url": "https://github.com/NomadicDaddy/semts/issues"
 	},
 	"description": "The Semantic Timestamp Specification (SemTS) defines a convention for encoding a software's Semantic Version (SemVer) number into the last_modified timestamp of its release artifacts.",
 	"devDependencies": {
-		"prettier": "^3.6.2"
+		"prettier": "^3.9.9"
 	},
 	"homepage": "https://github.com/NomadicDaddy/semts#readme",
 	"keywords": [
@@ -19,13 +22,14 @@
 		"version-to-timestamp"
 	],
 	"license": "MIT",
+	"packageManager": "bun@1.4.2",
 	"repository": {
 		"type": "git",
 		"url": "https://github.com/NomadicDaddy/semts.git"
 	},
 	"scripts": {
-		"format": "npx prettier --write .",
-		"format:check": "npx prettier --check ."
+		"format": "prettier --write .",
+		"format:check": "prettier --check ."
 	},
 	"type": "module"
 }

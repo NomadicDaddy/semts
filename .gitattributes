@@ -2,7 +2,6 @@
 
 # Ensure scripts have expected line endings across platforms
 *.sh text eol=lf
-*.ps1 text eol=crlf
 
 # Common text formats
 *.md text eol=lf
