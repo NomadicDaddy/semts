@@ -1,5 +1,24 @@
-#!/usr/bin/env bash
+#!/bin/sh
 # leak-guard: local chain, kept by hand
+
+# Find bash by absolute path and put its directory first, then start over under it, exactly as the
+# fleet's shared hooks do. Looking bash up on PATH runs the WSL launcher in a session whose PATH
+# lists Windows' System32 ahead of Git's tools, which fails, and a hook that fails every commit
+# gets bypassed. This file is kept by hand, so the fleet sync does not bring that fix here.
+if [ -z "${GITHOOK_BASH_RESOLVED:-}" ]; then
+	for hook_bash in /usr/bin/bash /bin/bash; do
+		if [ -x "$hook_bash" ]; then
+			GITHOOK_BASH_RESOLVED=1
+			PATH="${hook_bash%/*}:$PATH"
+			export GITHOOK_BASH_RESOLVED PATH
+			exec "$hook_bash" "$0" "$@"
+		fi
+	done
+	echo "x pre-commit: no bash at /usr/bin/bash or /bin/bash, so the guards cannot run." >&2
+	exit 1
+fi
+# Cleared so a git command run from inside this hook resolves bash for its own hooks afresh.
+unset GITHOOK_BASH_RESOLVED
 
 set -e
 
