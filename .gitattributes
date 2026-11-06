@@ -1,4 +1,4 @@
-* text=auto
+* text=auto eol=lf
 
 # Ensure scripts have expected line endings across platforms
 *.sh text eol=lf
