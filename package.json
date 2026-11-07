@@ -28,10 +28,10 @@
 		"url": "https://github.com/NomadicDaddy/semts.git"
 	},
 	"scripts": {
-		"check:leak-guard": "bun ./scripts/run-bash.ts scripts/check-leak-guard.sh",
+		"check:leak-guard": "bun ./scripts/smokestack/run-bash.ts scripts/smokestack/check-leak-guard.sh",
 		"format": "prettier --write .",
 		"format:check": "prettier --check .",
-		"prepare": "bun ./scripts/run-bash.ts .githooks/leak-guard-setup.sh"
+		"prepare": "bun ./scripts/smokestack/run-bash.ts scripts/smokestack/hooks/leak-guard-setup.sh"
 	},
 	"type": "module"
 }
