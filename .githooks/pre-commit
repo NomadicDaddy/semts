@@ -1,10 +1,15 @@
 #!/bin/sh
-# leak-guard: local chain, kept by hand
+# semts's own pre-commit check: Prettier.
+#
+# The leak guard isn't here. git runs smokestack's managed hooks from scripts/smokestack/hooks
+# (core.hooksPath, set by `bun run prepare`), and the managed pre-commit runs its own leak guard
+# first and then this file, because it carries no smokestack ownership line. Keep it executable
+# (100755): the managed hook skips a repo hook it can't execute, with only a warning.
 
 # Find bash by absolute path and put its directory first, then start over under it, exactly as the
 # fleet's shared hooks do. Looking bash up on PATH runs the WSL launcher in a session whose PATH
 # lists Windows' System32 ahead of Git's tools, which fails, and a hook that fails every commit
-# gets bypassed. This file is kept by hand, so the fleet sync does not bring that fix here.
+# gets bypassed.
 if [ -z "${GITHOOK_BASH_RESOLVED:-}" ]; then
 	for hook_bash in /usr/bin/bash /bin/bash; do
 		if [ -x "$hook_bash" ]; then
@@ -21,10 +26,6 @@ fi
 unset GITHOOK_BASH_RESOLVED
 
 set -e
-
-# The fleet leak guard runs first. The Prettier check below is semts's own.
-echo "pre-commit: leak-guard"
-bash .githooks/leak-guard.sh
 
 printf "\n[pre-commit] Checking formatting (Prettier)...\n"
 bun run format:check
